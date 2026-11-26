@@ -1,0 +1,262 @@
+# ============================================================
+# CONFIGURACIÓN DE LA CONVOCATORIA
+# ------------------------------------------------------------
+# Todo lo que cambia de una convocatoria a otra se define aquí.
+# Valores tomados de las BASES v6 (versión limpia, 25-11-2026) de la
+# "XVIII Convocatoria de Investigación para la Excelencia y la
+# Cooperación Global". Entre paréntesis, la sección de las bases.
+#
+# Reglas:
+#  - Un valor "null" significa "no definido". La aplicación lo
+#    muestra como PENDIENTE y NO aplica la validación.
+#  - Guarde el archivo en UTF-8.
+# ============================================================
+
+convocatoria:
+  # Nombre oficial (portada de las bases).
+  nombre: "XVIII Convocatoria de Investigación para la Excelencia y la Cooperación Global"
+  nombre_provisional: "XVIII Convocatoria de Proyectos de Investigación"
+  # Texto del campo "Tipo de proyecto" (sección 3).
+  tipo_proyecto: "INVESTIGACIÓN PARA LA EXCELENCIA Y LA COOPERACIÓN GLOBAL"
+  # Muestra la pestaña "Empresa participante". Es obligatoria en la
+  # Categoría C (retos empresariales).
+  universidad_empresa: true
+  # Fechas de postulación (sección 11). Fuera del rango no se pueden
+  # registrar proyectos nuevos. Para hacer pruebas antes de la apertura,
+  # ponga "aplicar_plazo: false".
+  fecha_apertura: "2026-11-30"
+  fecha_cierre: "2027-01-04"
+  # DEMO: sin bloqueo de plazo, para probar en cualquier fecha.
+  aplicar_plazo: false
+  # DEMO: muestra el aviso de versión de demostración y permite los usuarios de ejemplo.
+  demo: true
+
+# Categorías del proyecto (sección 3 y 7.1).
+# Cada categoría define si exige contraparte y qué tipos de proyecto admite.
+categorias:
+  - "Categoría A: Cooperación con alianzas estratégicas público/privadas"
+  - "Categoría B: Cooperación con universidad de excelencia mundial"
+  - "Categoría C: Retos empresariales"
+
+# Tipos de proyecto que admite la convocatoria (sección 3).
+# En la Categoría C solo se admite I+D+i.
+modalidades:
+  - "I+D (Investigación y Desarrollo)"
+  - "I+D+i (Investigación, Desarrollo e Innovación)"
+  - "I+V (Investigación con componente de Vinculación con la Sociedad)"
+
+reglas_categoria:
+  # Prefijo de la categoría ("A", "B", "C") -> reglas
+  A:
+    contraparte_min_pct: 50        # contraparte >= 50 % del monto solicitado (1 a 0,5)
+    convenio_meses: 3              # convenio específico en 3 meses desde la aprobación
+    modalidades: ["I+D", "I+D+i", "I+V"]
+  B:
+    contraparte_min_pct: null      # no exige contraparte
+    requiere_universidad_ranking: true
+    modalidades: ["I+D", "I+D+i", "I+V"]
+  C:
+    contraparte_min_pct: 50
+    requiere_empresa: true         # pestaña Empresa participante y Anexo 5
+    modalidades: ["I+D+i"]
+
+financiamiento:
+  # Sección 7: hasta USD 20.000 por año de ejecución y hasta USD 40.000
+  # por proyecto (plazo máximo de 24 meses).
+  monto_maximo_anual_usd: 20000
+  monto_maximo_proyecto_usd: 40000
+  # Se mantiene por compatibilidad: tope general del proyecto.
+  monto_maximo_usd: 40000
+  origen_fondos: "FONDOS CONCURSABLES INTERNOS IES"
+  # Límites por rubro (sección 8), en % del monto total del proyecto.
+  # "otros" se aplica sobre el monto anual (10 % por cada año).
+  limites_rubros_pct:
+    talento_humano: 40
+    pasajes_subsistencias: 20
+    capacitaciones: 10
+    subcontratos_servicios: 25
+    otros_anual: 10
+
+duracion:
+  # Sección 6: hasta 24 meses, en dos fases.
+  maxima_meses: 24
+  # El aval de inicio está previsto para marzo de 2027 (sección 11).
+  fecha_inicio_sugerida: "2027-03-01"
+  fases:
+    - "Fase de investigación (meses 1 a 12): trabajo de campo, experimental o analítico y resultados principales."
+    - "Fase de redacción y gestión editorial (meses 13 a 24): manuscritos, envío a revistas y atención a revisiones hasta la carta de aceptación."
+  # Hitos de control (sección 6). La asignación del segundo año depende
+  # de la aprobación del hito del mes 12.
+  hitos:
+    - mes: 12
+      descripcion: "Informe de resultados con la estructura de cada manuscrito y la revista objetivo Q1 o Q2 confirmada."
+    - mes: 15
+      descripcion: "Evidencia del envío de los manuscritos a revistas Q1 o Q2."
+    - mes: 24
+      descripcion: "Carta de aceptación de los artículos comprometidos."
+  prorroga_max_meses: 3
+
+equipo:
+  # Sección 4. null = sin regla.
+  # Máximo de colaboradores DOCENTES DE LA INSTITUCIÓN (no cuenta externos).
+  max_docentes_colaboradores: 4
+  min_ayudantes: 2
+  min_tesistas: 1
+
+productos:
+  # Sección 9.
+  min_articulos_q1q2: 2
+  min_revistas_objetivo_por_articulo: 2
+  min_resultados_transferibles: 1
+
+textos:
+  max_palabras_resumen: 400
+  max_palabras_objetivos: 400
+  max_palabras_aval_especial: 200
+  productos_minimos: "Bases, sección 9: al menos DOS artículos en revistas indexadas Q1 o Q2 (Scopus-SJR o WoS-JCR), con al menos dos revistas objetivo por artículo. Al cierre se exige la carta de aceptación de los artículos comprometidos. Además, al menos un resultado transferible (tecnología, metodología, conjunto de datos o activo de propiedad intelectual)."
+  cargo_firma_direccion: "DIRECTOR DE INVESTIGACIÓN Y DESARROLLO"
+
+pei:
+  eje: "2. INVESTIGACIÓN E INNOVACIÓN"
+  # Texto del objetivo estratégico. VERIFICAR con el PEI vigente.
+  objetivo: "OEI.02: Fortalecer el I+D+i+e a través de la articulación de la academia con los Objetivos de Desarrollo Sostenible, proponiendo estrategias, monitoreo permanente de indicadores, programas y proyectos que tributen al desarrollo regional."
+
+monitoreo:
+  umbral_verde: 75
+  umbral_amarillo: 50
+  # v4: periodicidad de los informes (bases v6, sección 14: cuatrimestrales).
+  # 4 = cuatrimestral (C1-C3 por año), 3 = trimestral, 6 = semestral.
+  meses_por_periodo: 4
+
+# Rankings admitidos para la Categoría B (secciones 3, 5 y 12).
+rankings:
+  admitidos:
+    - "QS World University Rankings"
+    - "THE World University Rankings"
+    - "ARWU (Shanghái)"
+    - "QS Latin America & The Caribbean"
+    - "THE Latin America University Rankings"
+  tope_mundial: 500
+  tope_latam: 50
+  # Subcriterio 4a (categoría B): puntos según la mejor posición mundial.
+  puntos_posicion:
+    - hasta: 100
+      puntos: 10
+    - hasta: 200
+      puntos: 8
+    - hasta: 500
+      puntos: 6
+  puntos_solo_latam: 4
+  puntos_norte_global: 4
+  puntos_idioma_no_espanol: 3
+  paises_norte_global: "Europa, Estados Unidos, Canadá, Japón, Corea del Sur, Australia o Nueva Zelanda"
+
+# Anexos de la postulación (sección 10).
+# condicion: siempre | categoria_A | categoria_B | categoria_C | etica | laboratorio | opcional
+anexos:
+  - id: formulario
+    nombre: "Formulario de proyecto digital (reporte generado por la herramienta)"
+    condicion: siempre
+  - id: anexo1_planificacion
+    nombre: "Anexo 1. Planificación de actividades y presupuestación"
+    condicion: siempre
+  - id: anexo2_participantes
+    nombre: "Anexo 2. Participantes"
+    condicion: siempre
+  - id: anexo3_carta_aportante
+    nombre: "Anexo 3. Carta compromiso de la entidad aportante legalizada o certificado presupuestario (Categoría A)"
+    condicion: categoria_A
+  - id: anexo3_carta_universidad
+    nombre: "Anexo 3. Carta compromiso del investigador o instancia de la universidad socia y evidencia de su posición en el ranking vigente (Categoría B)"
+    condicion: categoria_B
+  - id: anexo4_oficio_viabilidad
+    nombre: "Anexo 4. Oficio de viabilidad y pertinencia firmado por el Coordinador del Departamento de Investigación"
+    condicion: siempre
+  - id: anexo5_carta_empresa
+    nombre: "Anexo 5. Carta compromiso de la empresa u organización (reto, aportes monetarios y valorados), firmada por su representante legal (Categoría C)"
+    condicion: categoria_C
+  - id: aval_ceish
+    nombre: "Aprobación del CEISH o evidencia de la solicitud en trámite (si el proyecto requiere aval ético)"
+    condicion: etica
+  - id: oficio_laboratorio
+    nombre: "Oficio del coordinador del laboratorio CIITT (si se usa un laboratorio)"
+    condicion: opcional
+  - id: complementaria
+    nombre: "Documentación complementaria (cotizaciones, permisos, convenios u otros)"
+    condicion: opcional
+
+max_mb_archivo: 10
+
+sistema:
+  ruta_chrome: null
+
+# ============================================================
+# VERSIÓN 4 (acta del 26-11-2026)
+# ============================================================
+
+# Monitoreo: periodicidad de los informes (bases v6, sección 14:
+# informes CUATRIMESTRALES). 4 = cuatrimestral (3 periodos por año),
+# 3 = trimestral (4 periodos por año), 6 = semestral.
+# (Los umbrales del semáforo están arriba, en "monitoreo".)
+
+# Resultado de la evaluación por pares (bases v6, sección 13).
+evaluacion:
+  umbral_aprobacion: 80              # aprobar solo con >= 80/100
+  puntaje_maximo: 100
+  diferencia_tercer_evaluador: 40    # si |E1 - E2| >= 40, se pide un tercer evaluador
+  # Puntaje final: "promedio" (de los puntajes registrados) o
+  # "promedio_dos_cercanos" (con tres evaluadores, promedio de los dos más
+  # cercanos). SUPUESTO: confirmar con la Dirección.
+  regla_puntaje_final: "promedio"
+  # Presupuesto total de la convocatoria para la prelación (USD). null = no definido.
+  presupuesto_disponible_usd: null
+
+# Capa de almacenamiento (R/almacenamiento.R). "rds" = archivos en proinv/.
+# "dbi" queda preparado para la migración a MySQL o SQL Server con TI
+# (ver docs/ESQUEMA_BASE_DATOS.md). No cambiar sin TI.
+almacenamiento:
+  motor: "rds"
+  carpeta: "proinv"
+  # dbi:
+  #   paquete: "RMariaDB"          # MySQL/MariaDB. SQL Server: paquete "odbc", funcion "odbc"
+  #   funcion: "MariaDB"
+  #   parametros: {host: "servidor", port: 3306, dbname: "proinv", user: "proinv_app"}
+  #   variable_clave: "PROINV_DB_CLAVE"
+
+# Protección de datos (acta del 26-11-2026, sección 3).
+proteccion_datos:
+  base_legitimacion: "Cumplimiento de una obligación legal (reportes institucionales y procesos de acreditación)"
+  anios_conservacion_tras_cierre: 5      # plazo referencial del acta
+  anios_conservacion_no_aprobados: null  # POR DEFINIR con Protección de Datos
+  aviso_archivo: "config/aviso_privacidad.md"
+
+# Textos de los íconos ⓘ (se ven al pasar el cursor o tocar el ícono).
+ayudas:
+  titulo: "Título breve y específico (máx. 25 palabras). Debe reflejar el problema y el resultado esperado. No use siglas sin explicar."
+  categoria: "A: alianza público/privada con contraparte de al menos el 50 % del monto. B: universidad entre las 500 primeras del mundo o 50 de América Latina (QS, THE o ARWU). C: reto empresarial, solo I+D+i, con contraparte del 50 % y Anexo 5."
+  duracion: "Máximo 24 meses. Fase 1: meses 1-12; fase 2: meses 13-24. Hitos de control en los meses 12, 15 y 24. El segundo año depende del hito del mes 12."
+  equipo: "Director + hasta 4 docentes colaboradores de la UCACUE + al menos 2 ayudantes de grado + al menos 1 tesista de grado o posgrado. Registre la cédula sin guiones."
+  financiamiento: "Hasta USD 20.000 por año y USD 40.000 por proyecto. En las categorías A y C la contraparte (monetaria + valorada) debe ser al menos el 50 % del monto solicitado."
+  ceish: "Si el proyecto trabaja con seres humanos o sus datos, necesita aval de un CEISH. Puede postular con la solicitud en trámite; la aprobación se entrega en máximo 3 meses desde la notificación de aprobación del proyecto."
+  aval_especial: "Indique si necesita un aval o permiso distinto del CEISH: comité de ética del Ministerio de Salud Pública, autorización del Ministerio del Ambiente (p. ej. investigación con especies o recursos genéticos) u otro organismo de control. Explique cuál y en qué estado está (máximo 200 palabras)."
+  universidad_socia: "Obligatoria en la Categoría B. Use la edición vigente del ranking al cierre de la convocatoria y adjunte la evidencia de la posición en el Anexo 3."
+  empresa: "Obligatoria en la Categoría C. El reto debe venir del sector productivo. El Anexo 5 es una carta en formato libre firmada por el representante legal con el detalle y la valoración de los aportes."
+  resumen: "Máximo 400 palabras. Incluya problema, objetivo, metodología y resultados esperados. Redacte el texto; no pegue enlaces."
+  planteamiento: "Describa el problema con datos y fuentes. Explique por qué es relevante para la región o el sector y qué vacío de conocimiento atiende."
+  estado_tecnica: "Busque en Espacenet, PATENTSCOPE, Google Patents y SENADI. Indique las palabras clave usadas, los documentos encontrados y en qué se diferencia su propuesta."
+  objetivos: "Un objetivo general y de 3 a 5 específicos, medibles y alcanzables en el plazo. Cada objetivo específico tendrá sus productos en Objetivos y Meta. Máximo 400 palabras en conjunto."
+  metodologia: "Diseño, población y muestra, técnicas e instrumentos, análisis de datos y consideraciones éticas, alineados con cada objetivo específico."
+  resultados: "Al menos 2 artículos Q1 o Q2 (Scopus-SJR o WoS-JCR), con 2 revistas objetivo por artículo, y al menos 1 resultado transferible."
+  cronograma: "Asigne a cada actividad un peso (%) y la distribución mensual. La suma de los pesos debe ser 100 %. El avance se calcula con estos pesos."
+  presupuesto: "Use los 10 rubros de las bases. Límites: talento humano 40 %, pasajes 20 %, capacitaciones 10 %, subcontratos 25 %, otros gastos 10 % anual."
+  riesgos: "Registre los riesgos que podrían impedir cumplir los objetivos, con su probabilidad e impacto (1 a 5). La herramienta calcula la severidad."
+  indicadores: "Defina indicadores medibles para cada producto, con su meta por cuatrimestre. El avance se reporta en los informes cuatrimestrales."
+  periodo_monitoreo: "Las bases (sección 14) piden informes cuatrimestrales. Cada año tiene 3 periodos: C1 (meses 1-4), C2 (meses 5-8) y C3 (meses 9-12)."
+  gestionar_proyectos: "La Dirección registra el puntaje de la evaluación por pares (CEDIA) y solo puede aprobar proyectos con 80 o más sobre 100. El postulante solo ve sus proyectos."
+  perfil_word: "Documento Word con todo el perfil del proyecto y espacios para las firmas del director, los docentes colaboradores, el coordinador del departamento y el Director de Investigación."
+  panel_direccion: "Vista exclusiva de la Dirección. Consolida todos los proyectos con filtros por convocatoria, facultad y año. El avance se calcula con el seguimiento mensual ponderado."
+  prelacion: "Bases, sección 13: se financian las propuestas con 80 o más, de mayor a menor puntaje, hasta agotar el presupuesto disponible."
+  usuarios: "Cada investigador entra con su propio usuario. Roles: Postulante (sus proyectos), Dirección (todo, evaluación y panel) y Protección de Datos (registro de titulares, seudonimización y depuración)."
+  titulares: "Personas cuyos datos guarda la herramienta. Sirve para el registro de la actividad de tratamiento que levanta Protección de Datos."
+  seudonimizacion: "Reemplaza nombres y cédulas por códigos estables. Requiere la clave secreta institucional en la variable PROINV_CLAVE_SEUDONIMO."
+  depuracion: "Al vencer el plazo de conservación, los datos identificativos se reemplazan por códigos en los datos guardados. Los resultados de investigación se conservan."

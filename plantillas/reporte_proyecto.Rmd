@@ -1,0 +1,277 @@
+---
+title: "Formulario del Proyecto de Investigación"
+output:
+  html_document:
+    toc: true
+    self_contained: true
+params:
+  proyecto: null
+  crono: null
+  riesgos: null
+  seguimiento: null
+  convocatoria: ""
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+library(knitr); library(kableExtra); library(dplyr); library(jsonlite)
+options(knitr.kable.NA = "")
+# El mismo documento se genera en HTML (reporte) y en Word (perfil para firmas)
+es_html <- knitr::is_html_output()
+estilo <- function(k, primera_negrita = FALSE) {
+  if (!es_html) return(k)
+  k <- kable_styling(k, full_width = TRUE)
+  if (primera_negrita) k <- column_spec(k, 1, bold = TRUE, width = "35%")
+  k
+}
+p <- params$proyecto
+v <- function(col) {
+  if (!col %in% names(p)) return("")
+  x <- p[[col]][1]
+  if (is.null(x) || is.na(x)) "" else as.character(x)
+}
+tabla_kv <- function(campos) {
+  df <- data.frame(Campo = names(campos), Valor = vapply(unname(campos), v, ""),
+                   stringsAsFactors = FALSE)
+  df <- df[nzchar(df$Valor), , drop = FALSE]
+  if (nrow(df) == 0) return(cat("_Sin información registrada._\n"))
+  estilo(kable(df, row.names = FALSE, col.names = if (es_html) c("", "") else c("Campo", "Información")), TRUE)
+}
+tabla_json <- function(col, nombres = NULL, titulo = NULL) {
+  x <- v(col)
+  df <- if (nzchar(x) && x != "[]") tryCatch(fromJSON(x), error = function(e) data.frame()) else data.frame()
+  if (!is.data.frame(df) || nrow(df) == 0) return(cat("_Sin registros._\n"))
+  if (!is.null(nombres)) { df <- df[, intersect(names(nombres), names(df)), drop = FALSE]
+                           names(df) <- nombres[names(df)] }
+  kable(df, caption = titulo) %>% estilo()
+}
+texto <- function(col) { x <- v(col); if (nzchar(x)) cat(x, "\n") else cat("_Sin información registrada._\n") }
+```
+
+**Convocatoria:** `r v("Convocatoria")`  
+**Código:** `r v("Codigo")` · **Estado:** `r v("Estado")`
+
+# 1. Datos generales
+
+## 1.1 Información general
+```{r results="asis"}
+tabla_kv(c("Título" = "Titulo", "Tipo de proyecto" = "Tipo", "Categoría" = "Categoria",
+           "Tipo de proyecto (I+D, I+D+i, I+V)" = "Modalidad", "Departamento de Investigación" = "Departamento",
+           "Coordinador del Departamento" = "Responsable", "Matriz, sede o extensión" = "SedeProyecto",
+           "Facultad o unidad" = "Area", "Carrera" = "Carreras",
+           "Programa de posgrado" = "PosgradoPrograma", "Problema" = "Problema",
+           "Dominio académico" = "Dominios", "Línea de investigación" = "LineaInvestigacion",
+           "Sublínea" = "SublineaPrincipal", "Sublínea secundaria" = "SublineaSecundaria",
+           "Grupo de investigación" = "Sponsor", "Laboratorio CIITT" = "Laboratorio",
+           "Alcance territorial" = "AlcanceTerritorial", "Provincia" = "Provincia", "Cantón" = "Canton",
+           "Sector" = "Sector", "Parroquia" = "Parroquia", "Lugar específico" = "Ubicacion", "Países" = "Paises",
+           "Determinación" = "Nuevo", "Proyecto previo (tipo)" = "AntecedenteTipo",
+           "Proyecto previo" = "AntecedenteNombre", "Resultados que se continúan" = "AntecedenteResultados", "Fecha de inicio" = "FechaInicio", "Fecha de fin" = "FechaFin",
+           "Duración (meses)" = "DuracionMeses"))
+```
+
+## 1.2 Equipo del proyecto
+```{r results="asis"}
+tabla_kv(c("Director" = "Director", "Cédula o pasaporte" = "Dir_Cedula", "Correo" = "Dir_Correo",
+           "Teléfono" = "Dir_Telefono", "Acreditado SENESCYT" = "Dir_Senescyt",
+           "Sede" = "Dir_MatrizSede", "Facultad" = "Dir_Facultad", "Carrera" = "Dir_Carrera",
+           "Cargo" = "Dir_CargoUC", "Dedicación" = "Dir_Dedicacion"))
+cat("\n**Docentes de la UCACUE**\n\n")
+tabla_json("ColaboresInternos", c(nombre = "Nombre", cedula = "Cédula", facultad = "Facultad",
+                                  carrera = "Carrera", sede = "Sede", cargo = "Cargo"))
+cat("\n**Investigadores externos**\n\n")
+tabla_json("ColaboresExternos", c(nombre = "Nombre", institucion = "Institución", pais = "País",
+                                  tipo = "Tipo de colaboración"))
+cat("\n**Estudiantes**\n\n")
+tabla_json("EstudiantesColaboradores", c(nombre = "Nombre", cedula = "Cédula", nivel = "Nivel",
+                                         carrera = "Carrera o programa", sede = "Sede",
+                                         tipo = "Participación"))
+```
+
+## 1.3 Articulaciones
+```{r results="asis"}
+tabla_kv(c("Objetivo ODS" = "ODS_Objetivo", "Meta ODS" = "ODS_Meta", "Eje PND" = "PND_Eje",
+           "Objetivo PND" = "PND_Objetivo1", "Política PND" = "PND_Politica1", "Meta PND" = "PND_Meta1",
+           "Eje PEI" = "PEI_Eje", "Objetivo PEI" = "PEI_Objetivo",
+           "Objetivo operativo" = "PEI_ObjetivoOperativo1", "Estrategia institucional" = "PEI_Estrategia1"))
+```
+
+## 1.4 Características
+```{r results="asis"}
+tabla_kv(c("Análisis ambiental" = "AnalisisAmbiental", "Justificación" = "AnalisisAmbientalJust",
+           "Creación, memoria, conocimiento y diversidad" = "CreacionMemoriaConocimiento",
+           "Justificación " = "CreacionMemoriaJust", "Campo amplio CINE" = "CINE_CampoAmplio",
+           "Campo detallado CINE" = "CINE_CampoDetallado", "Código CINE" = "CINE_CodigoDetallado",
+           "Presupuesto solicitado a la UCACUE (USD)" = "MontoFinanciamientoUC",
+           "Financiamiento externo monetario (USD)" = "MontoFinanciamientoExterno",
+           "Financiamiento externo valorado (USD)" = "MontoExternoValorado",
+           "Origen de fondos" = "OrigenFondosUC", "Convenio asociado" = "ConvenioAsociado",
+           "Nombre del convenio" = "ConvenioNombre", "Vencimiento del convenio" = "ConvenioVencimiento",
+           "Requiere aval CEISH" = "CEISH_Requiere", "Estado del aval CEISH" = "CEISH_Estado",
+           "Comité y trámite CEISH" = "CEISH_Comite",
+           "Requiere aval especial u organismo de control (MSP, Ambiente u otro)" = "AvalEspecial_Requiere",
+           "Justificación del aval especial" = "AvalEspecial_Justificacion",
+           "Beneficiarios directos" = "BeneficiariosDirectos",
+           "Beneficiarios indirectos" = "BeneficiariosIndirectos"))
+```
+
+## 1.5 Redes e internacionalización
+```{r results="asis"}
+tabla_kv(c("Red interna" = "RedInterna", "Red nacional" = "RedNacionalNombre",
+           "Red internacional" = "RedInternacionalNombre", "Cooperación internacional" = "CooperacionOrganismo",
+           "Universidad socia" = "UnivTop100", "País" = "UnivPais",
+           "Ranking utilizado" = "UnivRanking", "Edición del ranking" = "UnivRankingEdicion",
+           "Posición mundial" = "UnivPosicionMundial", "Posición en América Latina" = "UnivPosicionLatam",
+           "País del Norte Global" = "UnivNorteGlobal", "Idioma de trabajo distinto del español" = "UnivIdiomaNoEspanol",
+           "Grupo de investigación socio" = "UnivGrupoSocio", "Universidad con convenio" = "UnivConvenio"))
+```
+
+## 1.6 Empresa participante (Categoría C)
+```{r results="asis"}
+tabla_kv(c("Empresa u organización" = "Empresa_RazonSocial", "RUC" = "Empresa_RUC",
+           "Representante legal" = "Empresa_Representante", "Sector" = "Empresa_Sector",
+           "Reto o problema del sector productivo" = "Empresa_Necesidad",
+           "Aporte monetario (USD)" = "Empresa_AporteMonetario", "Aporte valorado (USD)" = "Empresa_AporteValorado",
+           "Acuerdo de propiedad intelectual" = "Empresa_AcuerdoPI"))
+```
+
+# 2. Propuesta de investigación
+
+## Resumen
+```{r results="asis"}
+texto("Prop_Resumen")
+```
+**Palabras clave:** `r v("Prop_PalabrasClave")`
+
+## Planteamiento del problema
+```{r results="asis"}
+texto("Prop_Planteamiento")
+```
+
+## Pregunta de investigación e hipótesis
+```{r results="asis"}
+texto("Prop_PreguntaHipotesis")
+```
+
+## Marco teórico y estado del arte
+```{r results="asis"}
+texto("Prop_MarcoTeorico")
+```
+
+## Estado de la técnica en bases de datos de propiedad intelectual
+```{r results="asis"}
+texto("Prop_EstadoTecnica")
+```
+
+## Factibilidad y resultados esperados
+```{r results="asis"}
+texto("Prop_Factibilidad")
+```
+
+## Objetivo general
+```{r results="asis"}
+texto("Prop_ObjetivoGeneral")
+```
+
+## Objetivos específicos
+```{r results="asis"}
+texto("Prop_ObjetivosEspecificos")
+```
+
+## Marco metodológico
+```{r results="asis"}
+texto("Prop_MarcoMetodologico")
+```
+
+## Operacionalización de variables
+```{r results="asis"}
+tabla_json("Prop_Operacionalizacion")
+```
+
+## Impacto
+```{r results="asis"}
+tabla_kv(c("Social" = "Prop_ImpactoSocial", "Científico" = "Prop_ImpactoCientifico",
+           "Ambiental" = "Prop_ImpactoAmbiental", "Económico" = "Prop_ImpactoEconomico",
+           "Político" = "Prop_ImpactoPolitico", "Otro" = "Prop_ImpactoOtro"))
+```
+
+## Resultados esperados
+```{r results="asis"}
+cat("**Artículos**\n\n"); tabla_json("Prop_Articulos")
+cat("\n**Libros o capítulos**\n\n"); tabla_json("Prop_Libros")
+cat("\n**Eventos**\n\n"); tabla_json("Prop_Eventos")
+cat("\n**Divulgación**\n\n"); tabla_json("Prop_Divulgacion")
+cat("\n**Innovación y transferencia**\n\n"); tabla_json("Prop_Innovacion")
+```
+
+## Plan de gestión de datos
+```{r results="asis"}
+texto("Prop_PlanDatos")
+```
+
+## Consideraciones éticas
+```{r results="asis"}
+texto("Prop_ConsideracionesEticas")
+```
+
+## Uso de inteligencia artificial
+**`r v("Prop_UsoIA")`** `r v("Prop_UsoIADetalle")`
+
+## Referencias
+```{r results="asis"}
+texto("Prop_Referencias")
+```
+
+# 3. Planificación
+
+**Fin (meta global del proyecto):** `r v("MetaTotal")`
+
+## Cronograma
+```{r}
+if (!is.null(params$crono) && nrow(params$crono) > 0)
+  kable(params$crono %>% select(any_of(c("NumeroOutput", "Output", "NumeroActividad",
+                                         "ActividadesOutput", "PesoActividad", "Responsables"))),
+        caption = "Actividades del cronograma") %>% estilo()
+```
+
+## Riesgos
+```{r}
+if (!is.null(params$riesgos) && nrow(params$riesgos) > 0)
+  kable(params$riesgos %>% select(any_of(c("Factor", "DescripcionRiesgo", "Probabilidad",
+                                           "Impacto", "Severidad", "Estado", "Responsable"))),
+        caption = "Riesgos identificados") %>% estilo()
+```
+
+## Seguimiento
+```{r}
+if (!is.null(params$seguimiento) && nrow(params$seguimiento) > 0)
+  kable(params$seguimiento %>% select(any_of(c("Mes", "Anio", "Planificado", "Ejecutado",
+                                               "GestionPorcentaje", "GestionEstado"))),
+        caption = "Seguimiento mensual") %>% estilo()
+```
+
+# 4. Firmas de responsabilidad
+
+```{r results="asis"}
+linea_firma <- function(rol, nombre = "", cedula = "") {
+  cat("\n\n**", rol, "**\n\n", sep = "")
+  cat("\\\n\\\n\\\n")
+  cat("\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\\n")
+  cat("Firma\\\n")
+  cat("Nombre: ", if (nzchar(nombre)) nombre else "\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_", "\\\n", sep = "")
+  cat("Cédula o pasaporte: ", if (nzchar(cedula)) cedula else "\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_", "\\\n", sep = "")
+  cat("Fecha: \\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\n\n")
+}
+cat("Los abajo firmantes declaran que la información de este perfil es veraz y se comprometen a ejecutar el proyecto conforme a las bases de la convocatoria.\n\n")
+nombre_dir <- if (nzchar(v("Prop_FirmaDirector"))) v("Prop_FirmaDirector") else v("Director")
+linea_firma("Director del proyecto", nombre_dir, v("Dir_Cedula"))
+internos <- if (nzchar(v("ColaboresInternos")) && v("ColaboresInternos") != "[]")
+  tryCatch(fromJSON(v("ColaboresInternos")), error = function(e) data.frame()) else data.frame()
+if (is.data.frame(internos) && nrow(internos) > 0) for (k in seq_len(nrow(internos)))
+  linea_firma("Docente colaborador de la UCACUE", as.character(internos$nombre[k] %||% ""),
+              as.character(if ("cedula" %in% names(internos)) internos$cedula[k] else ""))
+linea_firma("Coordinador del Departamento de Investigación (viabilidad y pertinencia)", v("Responsable"))
+cargo_dir <- if (exists("CONFIG") && !is.null(CONFIG$textos$cargo_firma_direccion)) CONFIG$textos$cargo_firma_direccion else "Director de Investigación y Desarrollo"
+cargo_dir <- tolower(cargo_dir); substr(cargo_dir, 1, 1) <- toupper(substr(cargo_dir, 1, 1))
+linea_firma(sub("investigación y desarrollo", "Investigación y Desarrollo", cargo_dir), v("Prop_FirmaJefeInv"))
+```

@@ -1,0 +1,123 @@
+codigo_amplio,campo_amplio,codigo_detallado,campo_detallado
+01,01 Educación,0111,0111 Ciencias de la educación
+01,01 Educación,0112,0112 Formación para docentes de educación preprimaria
+01,01 Educación,0113,0113 Formación para docentes sin asignaturas de especialización
+01,01 Educación,0114,0114 Formación para docentes con asignaturas de especialización
+01,01 Educación,01181,01181 Psicopedagogía
+02,02 Artes y humanidades,0211,0211 Técnicas audiovisuales y producción para medios de comunicación
+02,02 Artes y humanidades,0212,0212 Diseño
+02,02 Artes y humanidades,0213,0213 Artes
+02,02 Artes y humanidades,0214,0214 Artesanías
+02,02 Artes y humanidades,0215,0215 Música y artes escénicas
+02,02 Artes y humanidades,0216,0216 Artes literarias
+02,02 Artes y humanidades,0221,"0221 Religión, teología y saberes ancestrales"
+02,02 Artes y humanidades,0222,0222 Historia y arqueología
+02,02 Artes y humanidades,0223,0223 Filosofía
+02,02 Artes y humanidades,0231,0231 Idiomas
+02,02 Artes y humanidades,0232,0232 Literatura y lingüística
+03,"03 Ciencias sociales, periodismo e información",0311,0311 Economía
+03,"03 Ciencias sociales, periodismo e información",0312,0312 Ciencias políticas
+03,"03 Ciencias sociales, periodismo e información",0313,0313 Psicología
+03,"03 Ciencias sociales, periodismo e información",0314,0314 Estudios sociales y culturales
+03,"03 Ciencias sociales, periodismo e información",03181,03181 Estudios de género
+03,"03 Ciencias sociales, periodismo e información",03182,03182 Geografía y territorio
+03,"03 Ciencias sociales, periodismo e información",03183,03183 Estudios socioambientales
+03,"03 Ciencias sociales, periodismo e información",03184,03184 Desarrollo territorial rural
+03,"03 Ciencias sociales, periodismo e información",03185,03185 Economía matemática
+03,"03 Ciencias sociales, periodismo e información",03186,03186 Psicoanálisis
+03,"03 Ciencias sociales, periodismo e información",03187,03187 Estudios internacionales
+03,"03 Ciencias sociales, periodismo e información",03188,03188 Estudios andinos
+03,"03 Ciencias sociales, periodismo e información",03189,"03189 Filosofía, política y economía"
+03,"03 Ciencias sociales, periodismo e información",0321,0321 Periodismo y comunicación
+03,"03 Ciencias sociales, periodismo e información",0322,"0322 Bibliotecología, documentación y archivología"
+04,04 Administración de empresas y derecho,0411,0411 Contabilidad y auditoría
+04,04 Administración de empresas y derecho,0412,0412 Gestión financiera
+04,04 Administración de empresas y derecho,0413,0413 Administración
+04,04 Administración de empresas y derecho,0414,0414 Marketing y publicidad
+04,04 Administración de empresas y derecho,0415,0415 Información gerencial
+04,04 Administración de empresas y derecho,0416,0416 Comercio
+04,04 Administración de empresas y derecho,0417,0417 Competencias laborales
+04,04 Administración de empresas y derecho,0418,0418 Innovación tecnológica en los negocios
+04,04 Administración de empresas y derecho,04181,04181 Negocios internacionales
+04,04 Administración de empresas y derecho,04182,04182 Gestión de la ciencia y la tecnología
+04,04 Administración de empresas y derecho,04183,04183 Contabilidad y Finanzas
+04,04 Administración de empresas y derecho,0421,0421 Derecho
+04,04 Administración de empresas y derecho,04281,04281 Derechos humanos
+05,"05 Ciencias naturales, matemáticas y estadística",0511,0511 Biología
+05,"05 Ciencias naturales, matemáticas y estadística",0512,0512 Bioquímica
+05,"05 Ciencias naturales, matemáticas y estadística",05181,05181 Biofísica
+05,"05 Ciencias naturales, matemáticas y estadística",05182,05182 Biofarmacéutica
+05,"05 Ciencias naturales, matemáticas y estadística",05183,05183 Biomedicina
+05,"05 Ciencias naturales, matemáticas y estadística",05184,05184 Genética
+05,"05 Ciencias naturales, matemáticas y estadística",05185,05185 Biodiversidad
+05,"05 Ciencias naturales, matemáticas y estadística",05186,05186 Neurociencias
+05,"05 Ciencias naturales, matemáticas y estadística",05187,05187 Ciencia y tecnología de los alimentos
+05,"05 Ciencias naturales, matemáticas y estadística",05188,05188 Biociencias
+05,"05 Ciencias naturales, matemáticas y estadística",0521,0521 Ciencias del medio ambiente
+05,"05 Ciencias naturales, matemáticas y estadística",0522,0522 Recursos naturales renovables
+05,"05 Ciencias naturales, matemáticas y estadística",05281,05281 Ecología aplicada
+05,"05 Ciencias naturales, matemáticas y estadística",0531,0531 Química
+05,"05 Ciencias naturales, matemáticas y estadística",0532,0532 Ciencias de la tierra
+05,"05 Ciencias naturales, matemáticas y estadística",0533,0533 Física
+05,"05 Ciencias naturales, matemáticas y estadística",0534,0534 Ciencias marítimas
+05,"05 Ciencias naturales, matemáticas y estadística",0535,0535 Ciencias marinas
+05,"05 Ciencias naturales, matemáticas y estadística",05381,05381 Ciencia de los Materiales
+05,"05 Ciencias naturales, matemáticas y estadística",0541,0541 Matemáticas
+05,"05 Ciencias naturales, matemáticas y estadística",0542,0542 Estadística
+05,"05 Ciencias naturales, matemáticas y estadística",05481,05481 Logística y transporte
+06,06 Tecnologías de la información y la comunicación (TIC),0611,0611 Ciencias computacionales
+06,06 Tecnologías de la información y la comunicación (TIC),0612,0612 Diseño y administración de redes y bases de datos
+06,06 Tecnologías de la información y la comunicación (TIC),0613,0613 Desarrollo y análisis de software y aplicaciones
+06,06 Tecnologías de la información y la comunicación (TIC),06181,06181 Sistemas de información
+06,06 Tecnologías de la información y la comunicación (TIC),06182,06182 Auditoría de tecnologías
+07,"07 Ingeniería, industria y construcción",0711,0711 Química aplicada
+07,"07 Ingeniería, industria y construcción",0712,0712 Tecnologías de protección del medio ambiente
+07,"07 Ingeniería, industria y construcción",0713,0713 Electricidad y energía
+07,"07 Ingeniería, industria y construcción",0714,"0714 Electrónica, automatización y sonido"
+07,"07 Ingeniería, industria y construcción",0715,0715 Mecánica y profesiones afines a la metalistería
+07,"07 Ingeniería, industria y construcción",0716,"0716 Diseño y construcción de vehículos, barcos y aeronaves motorizados"
+07,"07 Ingeniería, industria y construcción",0717,0717 Tráfico y movilidad sostenible
+07,"07 Ingeniería, industria y construcción",07181,07181 Tecnologías nucleares y energéticas
+07,"07 Ingeniería, industria y construcción",07182,07182 Mecatrónica
+07,"07 Ingeniería, industria y construcción",07183,07183 Hidráulica
+07,"07 Ingeniería, industria y construcción",07184,07184 Telecomunicaciones
+07,"07 Ingeniería, industria y construcción",07185,07185 Nanotecnología
+07,"07 Ingeniería, industria y construcción",07186,07186 Ciencia e Ingeniería de Materiales
+07,"07 Ingeniería, industria y construcción",0721,0721 Procesamiento de alimentos
+07,"07 Ingeniería, industria y construcción",0722,0722 Materiales
+07,"07 Ingeniería, industria y construcción",0723,0723 Productos textiles
+07,"07 Ingeniería, industria y construcción",0724,0724 Minería y extracción
+07,"07 Ingeniería, industria y construcción",0725,0725 Producción industrial
+07,"07 Ingeniería, industria y construcción",0726,0726 Seguridad industrial
+07,"07 Ingeniería, industria y construcción",0727,0727 Diseño industrial y de procesos
+07,"07 Ingeniería, industria y construcción",0728,0728 Mantenimiento industrial
+07,"07 Ingeniería, industria y construcción",0729,0729 Bioingeniería
+07,"07 Ingeniería, industria y construcción",0731,0731 Urbanismo y restauración
+07,"07 Ingeniería, industria y construcción",0732,0732 Construcción e ingeniería civil
+07,"07 Ingeniería, industria y construcción",07381,07381 Arquitectura
+08,"08 Agricultura, silvicultura, pesca y veterinaria",0811,0811 Producción agrícola y ganadera
+08,"08 Agricultura, silvicultura, pesca y veterinaria",0821,0821 Silvicultura
+08,"08 Agricultura, silvicultura, pesca y veterinaria",0831,0831 Pesca
+08,"08 Agricultura, silvicultura, pesca y veterinaria",0841,0841 Veterinaria
+09,09 Salud y bienestar,0911,0911 Odontología
+09,09 Salud y bienestar,0912,0912 Medicina
+09,09 Salud y bienestar,0913,0913 Enfermería y obstetricia
+09,09 Salud y bienestar,0914,0914 Tecnología de diagnóstico y tratamiento médico
+09,09 Salud y bienestar,0915,"0915 Terapia, rehabilitación, tratamiento de la salud y salud mental"
+09,09 Salud y bienestar,0916,0916 Farmacia
+09,09 Salud y bienestar,0917,0917 Terapias alternativas y complementarias
+09,09 Salud y bienestar,0918,0918 Salud pública
+09,09 Salud y bienestar,0919,0919 Salud colectiva
+09,09 Salud y bienestar,09181,09181 Bioquímica y farmacia
+09,09 Salud y bienestar,09182,"09182 Salud colectiva, ambiente y sociedad"
+09,09 Salud y bienestar,0921,0921 Asistencia a adultos mayores y discapacitados
+09,09 Salud y bienestar,0922,0922 Asistencia a la infancia y servicios para jóvenes
+10,10 Servicios,1012,1012 Peluquería y tratamientos de belleza
+10,10 Servicios,1013,1013 Hotelería y gastronomía
+10,10 Servicios,1014,1014 Actividad física
+10,10 Servicios,1015,1015 Turismo y hotelería
+10,10 Servicios,1021,1021 Prevención y gestión de riesgos
+10,10 Servicios,1022,1022 Seguridad y salud ocupacional
+10,10 Servicios,1031,"1031 Educación policial, militar y defensa"
+10,10 Servicios,1032,1032 Seguridad ciudadana
+10,10 Servicios,1041,1041 Gestión del transporte

@@ -1,0 +1,65 @@
+codigo_linea,linea,codigo_sublinea,sublinea,dominio_principal
+LI.1,"LI.1 Criminología, Seguridad Humana y Estudios de Paz",1.1,"1.1 Fundamentos, teorías y desarrollo de la criminología",A
+LI.1,"LI.1 Criminología, Seguridad Humana y Estudios de Paz",1.2,"1.2 Política criminal, prevención y seguridad humana",A
+LI.1,"LI.1 Criminología, Seguridad Humana y Estudios de Paz",1.3,1.3 Estudios de paz y convivencia,A
+LI.2,LI.2 Ciencias Forenses Integradas,2.1,2.1 Identificación humana y ciencias biológicas forenses,A
+LI.2,LI.2 Ciencias Forenses Integradas,2.2,2.2 Medicina forense,A
+LI.2,LI.2 Ciencias Forenses Integradas,2.3,2.3 Criminalística y análisis de evidencias forenses,A
+LI.2,LI.2 Ciencias Forenses Integradas,2.4,"2.4 Ciencias físicas, documentales y digitales forenses",A
+LI.3,"LI.3 Derecho, Sociedad y Justicia",3.1,3.1 Derecho Público y Derecho Privado,F
+LI.3,"LI.3 Derecho, Sociedad y Justicia",3.2,"3.2 Derecho constitucional, pluralismo jurídico y derechos humanos",F
+LI.3,"LI.3 Derecho, Sociedad y Justicia",3.3,3.3 Mediación y mecanismos alternativos de solución de conflictos,F
+LI.3,"LI.3 Derecho, Sociedad y Justicia",3.4,3.4 Derecho y nuevas tecnologías,F
+LI.3,"LI.3 Derecho, Sociedad y Justicia",3.5,3.5 Filosofía y Teoría política y jurídica,F
+LI.3,"LI.3 Derecho, Sociedad y Justicia",3.6,3.6 Derecho procesal,F
+LI.4,"LI.4 Política, Gobernanza y Comunicación",4.1,"4.1 Gestión pública, gobernanza y participación ciudadana",F
+LI.4,"LI.4 Política, Gobernanza y Comunicación",4.2,"4.2 Intervención social, familiar y cohesión comunitaria",F
+LI.4,"LI.4 Política, Gobernanza y Comunicación",4.3,4.3 Comunicación estratégica y educomunicación,F
+LI.4,"LI.4 Política, Gobernanza y Comunicación",4.4,4.4 Comunicación digital y narrativas interactivas,F
+LI.4,"LI.4 Política, Gobernanza y Comunicación",4.5,"4.5 Instituciones, gobierno y procesos democráticos",F
+LI.4,"LI.4 Política, Gobernanza y Comunicación",4.6,4.6 Configuraciones estatales y luchas colectivas,F
+LI.5,"LI.5 Educación, Innovación Curricular, Cultura y Tecnología",5.1,5.1 Arte y diseño,C
+LI.5,"LI.5 Educación, Innovación Curricular, Cultura y Tecnología",5.2,5.2 Política educativa,C
+LI.5,"LI.5 Educación, Innovación Curricular, Cultura y Tecnología",5.3,"5.3 Educación, pedagogía y formación",C
+LI.6,"LI.6 Desarrollo Humano, Inclusión y Bienestar Educativo",6.1,6.1 Desarrollo humano y bienestar integral,C
+LI.6,"LI.6 Desarrollo Humano, Inclusión y Bienestar Educativo",6.2,6.2 Educación para la sostenibilidad y el bienestar socioambiental,C
+LI.7,"LI.7 Salud Integral, Salud Comunitaria y Calidad de Vida",7.1,"7.1 Salud comunitaria, determinantes sociales y calidad de vida",G
+LI.7,"LI.7 Salud Integral, Salud Comunitaria y Calidad de Vida",7.2,"7.2 Epidemiología, demografía y ciclo de vida",G
+LI.7,"LI.7 Salud Integral, Salud Comunitaria y Calidad de Vida",7.3,7.3 Alimentación y nutrición,G
+LI.7,"LI.7 Salud Integral, Salud Comunitaria y Calidad de Vida",7.4,7.4 Estomatología,G
+LI.7,"LI.7 Salud Integral, Salud Comunitaria y Calidad de Vida",7.5,7.5 Salud ocupacional,G
+LI.8,"LI.8 Salud Mental, Neurociencias y Comportamiento",8.1,"8.1 Salud mental, comportamiento y procesos psicosomáticos",G
+LI.8,"LI.8 Salud Mental, Neurociencias y Comportamiento",8.2,"8.2 Neurociencias, cognición y bases biológicas del comportamiento",G
+LI.8,"LI.8 Salud Mental, Neurociencias y Comportamiento",8.3,"8.3 Tecnologías aplicadas al comportamiento, la cognición y la salud mental",G
+LI.9,"LI.9 Ciencias Biomédicas, Diagnóstico e Innovación",9.1,9.1 Innovación tecnológica y biomateriales en salud,G
+LI.9,"LI.9 Ciencias Biomédicas, Diagnóstico e Innovación",9.2,"9.2 Biotecnología, farmacología y bioprospección",G
+LI.9,"LI.9 Ciencias Biomédicas, Diagnóstico e Innovación",9.3,"9.3 Enfermedades transmisibles y no transmisibles, biomarcadores y diagnóstico",G
+LI.9,"LI.9 Ciencias Biomédicas, Diagnóstico e Innovación",9.4,9.4 Medicina de precisión y terapias personalizadas,G
+LI.9,"LI.9 Ciencias Biomédicas, Diagnóstico e Innovación",9.5,"9.5 Biología molecular, genética y ciencias ómicas",G
+LI.10,"LI.10 Sanidad, Producción Agropecuaria Sostenible y Soberanía Alimentaria",10.1,10.1 Sanidad y salud integral,D
+LI.10,"LI.10 Sanidad, Producción Agropecuaria Sostenible y Soberanía Alimentaria",10.2,10.2 Bioeconomía,D
+LI.10,"LI.10 Sanidad, Producción Agropecuaria Sostenible y Soberanía Alimentaria",10.3,"10.3 Producción sostenible, seguridad, soberanía alimentaria y patrimonio gastronómico",D
+LI.10,"LI.10 Sanidad, Producción Agropecuaria Sostenible y Soberanía Alimentaria",10.4,10.4 Conservación de recursos naturales y biodiversidad,D
+LI.11,"LI.11 Economía, Empresa y Desarrollo",11.1,11.1 Desarrollo regional y local,E
+LI.11,"LI.11 Economía, Empresa y Desarrollo",11.2,11.2 Economía aplicada y política pública,E
+LI.11,"LI.11 Economía, Empresa y Desarrollo",11.3,"11.3 Gestión contable, financiera y tributaria",E
+LI.11,"LI.11 Economía, Empresa y Desarrollo",11.4,11.4 Marketing e inteligencia de mercados,E
+LI.11,"LI.11 Economía, Empresa y Desarrollo",11.5,11.5 Gestión empresarial y responsabilidad social,E
+LI.11,"LI.11 Economía, Empresa y Desarrollo",11.6,"11.6 Comercio Exterior, Logística y Gestión Internacional",E
+LI.12,"LI.12 Territorio, Ciudad y Ambiente",12.1,"12.1 Planificación urbana, ordenamiento territorial y desarrollo local",H
+LI.12,"LI.12 Territorio, Ciudad y Ambiente",12.2,12.2 Gestión ambiental y recursos naturales,H
+LI.12,"LI.12 Territorio, Ciudad y Ambiente",12.3,"12.3 Cambio climático, gestión del riesgo y resiliencia",H
+LI.12,"LI.12 Territorio, Ciudad y Ambiente",12.4,"12.4 Observación de la Tierra, geotecnologías e inteligencia territorial",H
+LI.12,"LI.12 Territorio, Ciudad y Ambiente",12.5,"12.5 Gestión de recursos hídricos, infraestructura hidrosanitaria y saneamiento",H
+LI.13,"LI.13 Energía, Ingeniería, Arquitectura e Infraestructuras",13.1,"13.1 Hábitat, diseño arquitectónico y urbano",H
+LI.13,"LI.13 Energía, Ingeniería, Arquitectura e Infraestructuras",13.2,"13.2 Patrimonio arquitectónico, conservación, rehabilitación y producción cultural",H
+LI.13,"LI.13 Energía, Ingeniería, Arquitectura e Infraestructuras",13.3,13.3 Eficiencia Energética en la Edificación,H
+LI.13,"LI.13 Energía, Ingeniería, Arquitectura e Infraestructuras",13.4,"13.4 Estructuras sismorresistentes, geotecnia, materiales, construcción resiliente e innovación tecnológica",H
+LI.13,"LI.13 Energía, Ingeniería, Arquitectura e Infraestructuras",13.5,"13.5 Movilidad, transporte e infraestructura vial",H
+LI.13,"LI.13 Energía, Ingeniería, Arquitectura e Infraestructuras",13.6,13.6 Sistemas energéticos y automatización industrial,H
+LI.13,"LI.13 Energía, Ingeniería, Arquitectura e Infraestructuras",13.7,"13.7 Manufactura, procesos industriales y logística",H
+LI.14,"LI.14 Ciencias y Paradigmas Computacionales, Inteligencia Artificial y Transformación Digital",14.1,14.1 Modelamiento y datos,B
+LI.14,"LI.14 Ciencias y Paradigmas Computacionales, Inteligencia Artificial y Transformación Digital",14.2,14.2 Sistemas ciberfísicos y tecnologías inteligentes aplicadas,B
+LI.14,"LI.14 Ciencias y Paradigmas Computacionales, Inteligencia Artificial y Transformación Digital",14.3,14.3 Infraestructura computacional y tecnologías emergentes,B
+LI.14,"LI.14 Ciencias y Paradigmas Computacionales, Inteligencia Artificial y Transformación Digital",14.4,14.4 Tecnologías inmersivas y BIM,B
+LI.14,"LI.14 Ciencias y Paradigmas Computacionales, Inteligencia Artificial y Transformación Digital",14.5,14.5 Ciberseguridad,B
